@@ -147,6 +147,89 @@ body{
   background:radial-gradient(ellipse 80% 30% at 50% 0%,rgba(77,124,254,.07) 0,transparent 70%),var(--bg);
 }
 
+/* AUTO-FIT wrapper */
+.hall-fit-wrap{
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+}
+.hall-fit-inner{
+  transform-origin:top center;
+  /* scale set by JS */
+}
+
+/* FIT TOGGLE button in header */
+.btn-fit{
+  width:33px;height:33px;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:15px;color:var(--muted);flex-shrink:0;transition:all .2s;
+}
+.btn-fit.on{background:rgba(77,124,254,.2);border-color:var(--accent);color:var(--accent)}
+
+/* IMPORT MODAL */
+.imp-overlay{
+  display:none;position:fixed;inset:0;background:rgba(5,7,18,.82);z-index:300;
+  align-items:flex-end;backdrop-filter:blur(6px);
+}
+.imp-overlay.open{display:flex}
+.imp-sheet{
+  background:linear-gradient(180deg,var(--card2),var(--surface));
+  border-top:1px solid var(--border2);border-radius:24px 24px 0 0;
+  width:100%;max-height:90vh;display:flex;flex-direction:column;
+  animation:su .22s cubic-bezier(.4,0,.2,1);
+}
+.imp-head{padding:16px 20px 0;flex-shrink:0}
+.imp-handle{width:36px;height:4px;background:var(--border2);border-radius:2px;margin:0 auto 14px}
+.imp-head h3{font-family:'Playfair Display',serif;font-size:18px;margin-bottom:4px}
+.imp-head p{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:14px}
+
+.imp-tabs{display:flex;gap:0;border-bottom:1px solid var(--border);padding:0 20px;flex-shrink:0}
+.imp-tab{padding:10px 16px;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;font-family:'Be Vietnam Pro',sans-serif}
+.imp-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+
+.imp-body{flex:1;overflow-y:auto;padding:16px 20px 0}
+
+.imp-format-box{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:14px}
+.imp-format-box p{font-size:11px;color:var(--muted);line-height:1.8;font-family:'Be Vietnam Pro',sans-serif}
+.imp-format-box code{background:rgba(77,124,254,.15);color:var(--accent);border-radius:4px;padding:1px 5px;font-size:11px}
+
+.imp-textarea{
+  width:100%;min-height:140px;background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:13px 14px;color:var(--text);font-family:'Be Vietnam Pro',sans-serif;font-size:13px;
+  outline:none;resize:vertical;line-height:1.6;transition:border-color .2s;
+}
+.imp-textarea:focus{border-color:var(--accent)}
+
+.imp-drop-zone{
+  border:2px dashed var(--border2);border-radius:14px;padding:32px 20px;
+  text-align:center;cursor:pointer;transition:all .2s;margin-bottom:14px;
+}
+.imp-drop-zone:hover,.imp-drop-zone.drag{border-color:var(--accent);background:rgba(77,124,254,.06)}
+.imp-drop-zone .dz-ico{font-size:36px;margin-bottom:10px}
+.imp-drop-zone p{font-size:13px;color:var(--muted);line-height:1.6}
+.imp-drop-zone span{color:var(--accent);font-weight:600}
+#imp-file-input{display:none}
+
+.imp-preview{margin-top:14px}
+.imp-preview-title{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.imp-preview-list{max-height:160px;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.imp-prev-row{
+  display:flex;align-items:center;gap:10px;
+  background:var(--card);border:1px solid var(--border);border-radius:10px;padding:9px 12px;
+  font-size:12px;
+}
+.imp-prev-row.ok{border-color:rgba(0,201,141,.3)}
+.imp-prev-row.err{border-color:rgba(255,83,112,.3);background:rgba(255,83,112,.06)}
+.imp-prev-badge{font-size:14px;flex-shrink:0}
+.imp-prev-name{font-weight:600;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.imp-prev-seat{font-size:10px;color:var(--muted)}
+.imp-prev-err{font-size:10px;color:var(--red)}
+
+.imp-actions{display:flex;gap:8px;padding:14px 20px;flex-shrink:0;border-top:1px solid var(--border)}
+.btn-imp-cancel{flex:1;padding:13px;background:var(--card);border:1px solid var(--border);border-radius:12px;color:var(--muted);font-family:'Be Vietnam Pro',sans-serif;font-size:14px;cursor:pointer}
+.btn-imp-apply{flex:2;padding:13px;background:linear-gradient(135deg,var(--stage-from),var(--stage-to));border:none;border-radius:12px;color:#fff;font-family:'Be Vietnam Pro',sans-serif;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(77,124,254,.3)}
+.btn-imp-apply:disabled{opacity:.4;cursor:not-allowed}
+
 /* STAGE */
 .stage{
   background:linear-gradient(135deg,var(--stage-from),var(--stage-to));
@@ -427,6 +510,8 @@ body{
         <button class="mpill active" id="mpill-prep" onclick="setMode('prep')">✏️ Chuẩn bị</button>
         <button class="mpill" id="mpill-att" onclick="setMode('attendance')">✅ Điểm danh</button>
       </div>
+      <div class="btn-fit" id="btn-fit" onclick="toggleFit()" title="Vừa màn hình">⊡</div>
+      <div class="btn-icon" onclick="openImport()" title="Nhập từ file">📥</div>
       <div class="btn-icon" onclick="goSetup()">⚙</div>
     </div>
     <div class="prog-wrap"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
@@ -449,7 +534,11 @@ body{
       <div class="stage-sub">Podium</div>
     </div>
     <div class="carpet"></div>
-    <div class="hall-layout" id="hall-layout"></div>
+    <div class="hall-fit-wrap" id="hall-fit-wrap">
+      <div class="hall-fit-inner" id="hall-fit-inner">
+        <div class="hall-layout" id="hall-layout"></div>
+      </div>
+    </div>
   </div>
 
   <div class="stats-bar">
@@ -534,6 +623,57 @@ body{
       <p style="font-size:12px;color:var(--muted);line-height:1.7;padding:2px">Ghế VIP sẽ viền vàng ★, hiển thị nổi bật trong sơ đồ và danh sách.</p>
     </div>
     <div class="m-actions" id="m-actions"></div>
+  </div>
+</div>
+
+<!-- ═══ IMPORT MODAL ═══ -->
+<div class="imp-overlay" id="imp-overlay" onclick="closeImportOverlay(event)">
+  <div class="imp-sheet" onclick="event.stopPropagation()">
+    <div class="imp-head">
+      <div class="imp-handle"></div>
+      <h3>📥 Nhập danh sách chỗ ngồi</h3>
+      <p>Mỗi dòng = 1 người. Hỗ trợ file <code>.txt</code> / <code>.csv</code> hoặc dán thẳng văn bản.</p>
+    </div>
+    <div class="imp-tabs">
+      <div class="imp-tab active" onclick="switchImpTab('paste')" id="itab-paste">✏️ Dán text</div>
+      <div class="imp-tab" onclick="switchImpTab('file')" id="itab-file">📁 Upload file</div>
+    </div>
+    <div class="imp-body">
+      <!-- FORMAT HELP -->
+      <div class="imp-format-box">
+        <p>
+          <strong style="color:var(--text)">Định dạng mỗi dòng:</strong><br>
+          <code>Tên, Dãy, Cột, Hàng</code> &nbsp;hoặc&nbsp; <code>Tên, Dãy, Cột, Hàng, Ghi chú, VIP</code><br>
+          Ví dụ: <code>Nguyễn Văn A, Dãy A, 2, 5</code><br>
+          Ví dụ VIP: <code>Trần Thị B, Dãy B, 1, 1, Giám đốc, vip</code><br>
+          <span style="color:rgba(255,193,55,.8)">Dòng bắt đầu bằng <code>#</code> sẽ được bỏ qua (ghi chú).</span>
+        </p>
+      </div>
+
+      <!-- PASTE TAB -->
+      <div id="itab-paste-body">
+        <textarea class="imp-textarea" id="imp-text" placeholder="Dán danh sách vào đây...&#10;Ví dụ:&#10;Nguyễn Văn A, Dãy A, 1, 1&#10;Trần Thị B, Dãy A, 1, 2&#10;Lê Văn C, Dãy B, 2, 5, Khách mời, vip" oninput="parseImportText()"></textarea>
+      </div>
+
+      <!-- FILE TAB -->
+      <div id="itab-file-body" style="display:none">
+        <div class="imp-drop-zone" id="imp-drop-zone" onclick="document.getElementById('imp-file-input').click()">
+          <div class="dz-ico">📄</div>
+          <p>Nhấn để chọn file<br><span>.txt hoặc .csv</span></p>
+        </div>
+        <input type="file" id="imp-file-input" accept=".txt,.csv" onchange="handleFileUpload(this)">
+      </div>
+
+      <!-- PREVIEW -->
+      <div class="imp-preview" id="imp-preview" style="display:none">
+        <div class="imp-preview-title" id="imp-preview-title">Xem trước</div>
+        <div class="imp-preview-list" id="imp-preview-list"></div>
+      </div>
+    </div>
+    <div class="imp-actions">
+      <button class="btn-imp-cancel" onclick="closeImportDirect()">Hủy</button>
+      <button class="btn-imp-apply" id="btn-imp-apply" onclick="applyImport()" disabled>✅ Áp dụng (0)</button>
+    </div>
   </div>
 </div>
 
@@ -904,6 +1044,244 @@ function goSetup(){
 document.getElementById('name-inp').addEventListener('keydown',function(e){
   if(e.key==='Enter'){if(mode==='prep')savePrepSeat();else quickSavePresent();}
 });
+
+// ══════════ AUTO-FIT ══════════
+var fitOn = false;
+
+function toggleFit(){
+  fitOn = !fitOn;
+  document.getElementById('btn-fit').classList.toggle('on', fitOn);
+  applyFit();
+}
+
+function applyFit(){
+  var inner = document.getElementById('hall-fit-inner');
+  var wrap  = document.getElementById('hall-fit-wrap');
+  if(!inner || !wrap) return;
+
+  if(!fitOn){
+    inner.style.transform = '';
+    inner.style.width = '';
+    wrap.style.overflow = '';
+    return;
+  }
+
+  // reset first to measure natural size
+  inner.style.transform = 'scale(1)';
+  inner.style.width = '';
+
+  var availW = wrap.clientWidth  - 24; // 12px padding each side
+  var availH = document.getElementById('hall-screen').clientHeight
+             - document.querySelector('.hall-header').offsetHeight
+             - 130; // stats bar + nav
+
+  var naturalW = inner.scrollWidth;
+  var naturalH = inner.scrollHeight;
+
+  if(naturalW === 0 || naturalH === 0) return;
+
+  var scaleW = availW / naturalW;
+  var scaleH = availH / naturalH;
+  var scale  = Math.min(scaleW, scaleH, 1); // never upscale beyond 1
+
+  inner.style.transform = 'scale('+scale+')';
+  // shrink wrapper height so it doesn't leave whitespace
+  inner.style.height = (naturalH * scale) + 'px';
+  inner.style.overflow = 'visible';
+  wrap.style.overflow = 'hidden';
+}
+
+// re-apply fit after render
+var _origRenderHall = renderHall;
+renderHall = function(){
+  _origRenderHall();
+  if(fitOn) setTimeout(applyFit, 50);
+};
+
+window.addEventListener('resize', function(){ if(fitOn) applyFit(); });
+
+// ══════════ IMPORT ══════════
+var impParsed = []; // array of valid rows
+
+function openImport(){
+  if(!cfg || !cfg.numAisles){ alert('Hãy tạo hội trường trước!'); return; }
+  document.getElementById('imp-overlay').classList.add('open');
+  document.getElementById('imp-text').value = '';
+  impParsed = [];
+  updateImportPreview([]);
+}
+
+function closeImportOverlay(e){
+  if(e.target === document.getElementById('imp-overlay')) closeImportDirect();
+}
+function closeImportDirect(){
+  document.getElementById('imp-overlay').classList.remove('open');
+}
+
+function switchImpTab(t){
+  document.getElementById('itab-paste').classList.toggle('active', t==='paste');
+  document.getElementById('itab-file').classList.toggle('active',  t==='file');
+  document.getElementById('itab-paste-body').style.display = t==='paste' ? '' : 'none';
+  document.getElementById('itab-file-body').style.display  = t==='file'  ? '' : 'none';
+}
+
+function handleFileUpload(inp){
+  if(!inp.files || !inp.files[0]) return;
+  var file = inp.files[0];
+  var reader = new FileReader();
+  reader.onload = function(e){
+    var text = e.target.result;
+    // switch to paste tab and fill textarea for review
+    switchImpTab('paste');
+    document.getElementById('imp-text').value = text;
+    parseImportText();
+  };
+  reader.readAsText(file, 'UTF-8');
+}
+
+// Drag-and-drop on drop zone
+var dz = document.getElementById('imp-drop-zone');
+dz.addEventListener('dragover', function(e){ e.preventDefault(); dz.classList.add('drag'); });
+dz.addEventListener('dragleave', function(){ dz.classList.remove('drag'); });
+dz.addEventListener('drop', function(e){
+  e.preventDefault(); dz.classList.remove('drag');
+  var file = e.dataTransfer.files[0];
+  if(!file) return;
+  var reader = new FileReader();
+  reader.onload = function(ev){
+    switchImpTab('paste');
+    document.getElementById('imp-text').value = ev.target.result;
+    parseImportText();
+  };
+  reader.readAsText(file,'UTF-8');
+});
+
+function parseImportText(){
+  var raw = document.getElementById('imp-text').value;
+  var lines = raw.split(/\r?\n/);
+  var results = [];
+
+  for(var i=0; i<lines.length; i++){
+    var line = lines[i].trim();
+    if(!line || line.charAt(0)==='#') continue;
+
+    // split by comma or semicolon or tab
+    var parts = line.split(/[,;\t]/).map(function(s){ return s.trim(); });
+    if(parts.length < 4){ results.push({ok:false, line:line, err:'Thiếu cột (cần: Tên, Dãy, Cột, Hàng)'}); continue; }
+
+    var name   = parts[0];
+    var aName  = parts[1];
+    var colNum = parseInt(parts[2]);
+    var rowNum = parseInt(parts[3]);
+    var note   = parts[4] || '';
+    var vip    = parts[5] ? parts[5].toLowerCase().indexOf('vip')>=0 : false;
+
+    if(!name){ results.push({ok:false, line:line, err:'Thiếu tên'}); continue; }
+
+    // find aisle index — match by name (case-insensitive, partial ok)
+    var aIdx = -1;
+    for(var ai=0; ai<cfg.aisleNames.length; ai++){
+      if(cfg.aisleNames[ai].toLowerCase() === aName.toLowerCase() ||
+         cfg.aisleNames[ai].toLowerCase().indexOf(aName.toLowerCase())>=0 ||
+         aName.toLowerCase().indexOf(cfg.aisleNames[ai].toLowerCase())>=0){
+        aIdx = ai; break;
+      }
+    }
+    // also try as number e.g. "1" or "A"
+    if(aIdx < 0){
+      var n = parseInt(aName);
+      if(!isNaN(n) && n>=1 && n<=cfg.numAisles) aIdx = n-1;
+    }
+    if(aIdx < 0){
+      results.push({ok:false, line:line, err:'Không tìm thấy dãy "'+aName+'"'}); continue;
+    }
+
+    var c = colNum - 1;
+    var r = rowNum - 1;
+    if(isNaN(c)||c<0||c>=cfg.numCols){
+      results.push({ok:false, line:line, err:'Cột '+colNum+' không hợp lệ (1–'+cfg.numCols+')'}); continue;
+    }
+    if(isNaN(r)||r<0||r>=cfg.numRows){
+      results.push({ok:false, line:line, err:'Hàng '+rowNum+' không hợp lệ (1–'+cfg.numRows+')'}); continue;
+    }
+
+    results.push({ok:true, name:name, note:note, vip:vip, a:aIdx, c:c, r:r,
+      seat: cfg.aisleNames[aIdx]+'.C'+colNum+'.'+rowNum});
+  }
+
+  impParsed = results;
+  updateImportPreview(results);
+}
+
+function updateImportPreview(results){
+  var preview = document.getElementById('imp-preview');
+  var list    = document.getElementById('imp-preview-list');
+  var title   = document.getElementById('imp-preview-title');
+  var applyBtn= document.getElementById('btn-imp-apply');
+
+  if(!results.length){ preview.style.display='none'; applyBtn.disabled=true; applyBtn.textContent='✅ Áp dụng (0)'; return; }
+
+  var okCount  = results.filter(function(r){ return r.ok; }).length;
+  var errCount = results.length - okCount;
+
+  preview.style.display = '';
+  title.textContent = 'Xem trước — '+okCount+' hợp lệ'+(errCount?' · '+errCount+' lỗi':'');
+  applyBtn.disabled = okCount === 0;
+  applyBtn.textContent = '✅ Áp dụng ('+okCount+')';
+
+  list.innerHTML = '';
+  results.forEach(function(row){
+    var d = document.createElement('div');
+    d.className = 'imp-prev-row ' + (row.ok ? 'ok' : 'err');
+    if(row.ok){
+      d.innerHTML = '<span class="imp-prev-badge">'+(row.vip?'⭐':'👤')+'</span>'
+        +'<span class="imp-prev-name">'+row.name+'</span>'
+        +'<span class="imp-prev-seat">'+row.seat+'</span>';
+    } else {
+      d.innerHTML = '<span class="imp-prev-badge">⚠️</span>'
+        +'<span class="imp-prev-name" style="color:var(--red)">'+row.line.substring(0,30)+'</span>'
+        +'<span class="imp-prev-err">'+row.err+'</span>';
+    }
+    list.appendChild(d);
+  });
+}
+
+function applyImport(){
+  var ok = impParsed.filter(function(r){ return r.ok; });
+  if(!ok.length) return;
+
+  var conflicts = [];
+  ok.forEach(function(row){
+    if(seats[row.a][row.c][row.r].name) conflicts.push(row);
+  });
+
+  if(conflicts.length){
+    var msg = conflicts.length+' ghế đã có tên. Ghi đè lên không?\n\n';
+    msg += conflicts.slice(0,5).map(function(r){ return '• '+r.seat+': '+seats[r.a][r.c][r.r].name+' → '+r.name; }).join('\n');
+    if(conflicts.length>5) msg += '\n... và '+(conflicts.length-5)+' ghế nữa';
+    if(!confirm(msg)) return;
+  }
+
+  ok.forEach(function(row){
+    seats[row.a][row.c][row.r].name = row.name;
+    seats[row.a][row.c][row.r].note = row.note || seats[row.a][row.c][row.r].note;
+    seats[row.a][row.c][row.r].vip  = row.vip  || seats[row.a][row.c][row.r].vip;
+    refreshSeat(row.a, row.c, row.r);
+  });
+
+  closeImportDirect();
+  // brief toast
+  showToast('✅ Đã nhập '+ok.length+' tên thành công!');
+}
+
+// simple toast
+function showToast(msg){
+  var t = document.createElement('div');
+  t.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--green);color:#000;padding:10px 20px;border-radius:50px;font-size:13px;font-weight:700;z-index:999;white-space:nowrap;box-shadow:0 4px 20px rgba(0,201,141,.4);animation:fadeIn .2s ease';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(function(){ t.remove(); }, 2800);
+}
 </script>
 </body>
 </html>
